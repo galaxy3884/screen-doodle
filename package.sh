@@ -3,7 +3,7 @@
 set -e
 V="${1:?usage: ./package.sh VERSION, for example ./package.sh 1.2.0}"
 cd "$(dirname "$0")"
-./build.sh
+./smoke.sh
 APP="ScreenDoodle.app"
 rm -rf "$APP" dmg_tmp ScreenDoodle.dmg
 mkdir -p "$APP/Contents/MacOS"

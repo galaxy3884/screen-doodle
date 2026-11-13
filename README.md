@@ -29,7 +29,8 @@ Strokes stay visible after you leave drawing mode, and mouse clicks pass through
 
 ```bash
 ./build.sh        # produces ./draw
-./package.sh 1.2.0   # produces ScreenDoodle.app and ScreenDoodle.dmg with that version
+./smoke.sh        # builds, launches the app for two seconds, fails if it exits
+./package.sh 1.2.0   # runs the smoke test, then produces ScreenDoodle.app and ScreenDoodle.dmg with that version
 ```
 
 ## Install an unsigned build

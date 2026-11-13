@@ -29,7 +29,8 @@
 
 ```bash
 ./build.sh        # створює ./draw
-./package.sh 1.2.0   # створює ScreenDoodle.app і ScreenDoodle.dmg з цією версією
+./smoke.sh        # збирає, запускає застосунок на дві секунди, падає, якщо він завершився
+./package.sh 1.2.0   # запускає цю перевірку, потім створює ScreenDoodle.app і ScreenDoodle.dmg з цією версією
 ```
 
 ## Встановлення незавіреної збірки
