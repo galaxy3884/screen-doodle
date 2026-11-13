@@ -17,9 +17,11 @@ A tiny macOS menu bar app for drawing on top of your screen: annotate anything, 
 **While drawing**
 - `1`–`6` — red, yellow, green, blue, white, black
 - `[` / `]` — thinner / thicker pen
-- `Z` — undo last stroke
+- `Z` — undo last stroke; right after a clear it brings back what was erased
 - `C` — clear
 - `Esc` or `D` — leave drawing mode
+
+These keys work in any keyboard layout.
 
 Strokes stay visible after you leave drawing mode, and mouse clicks pass through to the apps underneath. Works on all displays and over full-screen apps.
 
