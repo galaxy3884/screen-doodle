@@ -1,3 +1,5 @@
+// Regenerates icon_1024.png, which package.sh turns into the app icon. Run ./build.sh once (it writes overlay.yaml), then:
+//   swiftc -vfsoverlay overlay.yaml -Xcc -ivfsoverlay -Xcc overlay.yaml icon.swift -o mkicon && ./mkicon
 import Cocoa
 
 let S: CGFloat = 1024
