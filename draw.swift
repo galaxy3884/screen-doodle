@@ -110,19 +110,20 @@ final class CanvasView: NSView, NSTextFieldDelegate {
 final class DrawWindow: NSPanel {
     override var canBecomeKey: Bool { true }
 
+    // Key codes, not typed characters: the shortcuts must work in any keyboard layout and with Caps Lock.
     override func keyDown(with e: NSEvent) {
-        let ch = e.charactersIgnoringModifiers ?? ""
-        let colors: [String: NSColor] = [
-            "1": .systemRed, "2": .systemYellow, "3": .systemGreen,
-            "4": .systemBlue, "5": .white, "6": .black,
+        let key = Int(e.keyCode)
+        let colors: [Int: NSColor] = [
+            kVK_ANSI_1: .systemRed, kVK_ANSI_2: .systemYellow, kVK_ANSI_3: .systemGreen,
+            kVK_ANSI_4: .systemBlue, kVK_ANSI_5: .white, kVK_ANSI_6: .black,
         ]
-        if let c = colors[ch] { penColor = c; return }
-        switch ch {
-        case "[": penWidth = max(1, penWidth - 1)
-        case "]": penWidth = min(40, penWidth + 1)
-        case "z": appDelegate.undo()
-        case "c": appDelegate.clear()
-        case "\u{1B}", "d": appDelegate.toggle()
+        if let c = colors[key] { penColor = c; return }
+        switch key {
+        case kVK_ANSI_LeftBracket: penWidth = max(1, penWidth - 1)
+        case kVK_ANSI_RightBracket: penWidth = min(40, penWidth + 1)
+        case kVK_ANSI_Z: appDelegate.undo()
+        case kVK_ANSI_C: appDelegate.clear()
+        case kVK_Escape, kVK_ANSI_D: appDelegate.toggle()
         default: super.keyDown(with: e)
         }
     }
