@@ -190,17 +190,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stack.orientation = .horizontal
         stack.spacing = 8
         stack.edgeInsets = NSEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
-        for (i, title) in ["Олівець", "Текст", "Стрілка"].enumerated() {
+        for (i, title) in ["Pen", "Text", "Arrow"].enumerated() {
             let b = NSButton(title: title, target: self, action: #selector(pickTool(_:)))
             b.tag = i
             stack.addArrangedSubview(b)
         }
         let obj = NSPopUpButton(frame: .zero, pullsDown: true)
-        obj.addItems(withTitles: ["Об'єкт", "Прямокутник", "Коло", "Блок"])
+        obj.addItems(withTitles: ["Object", "Rectangle", "Circle", "Block"])
         obj.target = self; obj.action = #selector(pickObject(_:))
         stack.addArrangedSubview(obj)
-        stack.addArrangedSubview(NSButton(title: "Колір", target: self, action: #selector(showColors)))
-        for (title, sel) in [("Скасувати", #selector(undo)), ("Очистити", #selector(clear)), ("Вийти", #selector(toggle))] {
+        stack.addArrangedSubview(NSButton(title: "Color", target: self, action: #selector(showColors)))
+        for (title, sel) in [("Undo", #selector(undo)), ("Clear", #selector(clear)), ("Exit", #selector(toggle))] {
             stack.addArrangedSubview(NSButton(title: title, target: self, action: sel))
         }
         stack.wantsLayer = true

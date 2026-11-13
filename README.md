@@ -10,7 +10,7 @@ A tiny macOS menu bar app for drawing on top of your screen: annotate anything, 
 - `⌃⌥D` — toggle drawing mode
 - `⌃⌥C` — clear the screen
 
-**Toolbar.** A floating panel appears while drawing: Pen, Text, Arrow, Object (Rectangle, Circle, Block), color picker, Undo, Clear, Exit.
+**Toolbar.** A floating panel appears while drawing: Pen, Text, Arrow, Object (Rectangle, Circle, Block), Color, Undo, Clear, Exit.
 - Text: pick *Text*, click anywhere, type, press `Return` or `Esc`. `[` / `]` change the text size too.
 - Arrow, Rectangle, Circle, Block: drag to draw in the current color. Block is a translucent filled rectangle.
 
