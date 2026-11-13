@@ -60,7 +60,9 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         commitText()
         let p = convert(e.locationInWindow, from: nil)
         if tool == .text {
-            let f = NSTextField(frame: NSRect(x: p.x, y: p.y, width: 300, height: penWidth * 6 + 8))
+            // One line up to the screen edge: a wrapping field clips its first line while you type.
+            let f = NSTextField(frame: NSRect(x: p.x, y: p.y, width: bounds.maxX - p.x, height: penWidth * 6 + 8))
+            f.cell?.wraps = false; f.cell?.isScrollable = true
             f.font = NSFont.systemFont(ofSize: penWidth * 6)
             f.textColor = penColor
             f.isBordered = false; f.drawsBackground = false; f.focusRingType = .none
