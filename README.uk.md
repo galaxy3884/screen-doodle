@@ -29,7 +29,7 @@
 
 ```bash
 ./build.sh        # створює ./draw
-./package.sh      # створює ScreenDoodle.app і ScreenDoodle.dmg
+./package.sh 1.2.0   # створює ScreenDoodle.app і ScreenDoodle.dmg з цією версією
 ```
 
 ## Встановлення незавіреної збірки

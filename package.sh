@@ -1,6 +1,7 @@
 #!/bin/bash
-# Збирає ScreenDoodle.app і ScreenDoodle.dmg
+# Збирає ScreenDoodle.app і ScreenDoodle.dmg. Версія обов'язкова: ./package.sh 1.2.0
 set -e
+V="${1:?usage: ./package.sh VERSION, for example ./package.sh 1.2.0}"
 cd "$(dirname "$0")"
 ./build.sh
 APP="ScreenDoodle.app"
@@ -24,8 +25,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <key>CFBundleExecutable</key><string>draw</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>1.0</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>$V</string>
+<key>CFBundleShortVersionString</key><string>$V</string>
 <key>LSMinimumSystemVersion</key><string>12.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>

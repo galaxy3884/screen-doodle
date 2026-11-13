@@ -29,7 +29,7 @@ Strokes stay visible after you leave drawing mode, and mouse clicks pass through
 
 ```bash
 ./build.sh        # produces ./draw
-./package.sh      # produces ScreenDoodle.app and ScreenDoodle.dmg
+./package.sh 1.2.0   # produces ScreenDoodle.app and ScreenDoodle.dmg with that version
 ```
 
 ## Install an unsigned build
