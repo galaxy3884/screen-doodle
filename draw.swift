@@ -217,8 +217,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.hasShadow = true
         panel.isReleasedWhenClosed = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
-        let screen = NSScreen.main?.frame ?? .zero
-        panel.setFrameOrigin(NSPoint(x: screen.midX - size.width / 2, y: screen.minY + 60))
     }
 
     @objc func pickTool(_ sender: NSButton) { setTool([.pen, .text, .arrow][sender.tag]) }
@@ -248,6 +246,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if drawing {
             NSApp.activate(ignoringOtherApps: true)
             windows.first?.makeKeyAndOrderFront(nil)
+            // Placed on every show: the screens may have changed since launch.
+            let screen = NSScreen.main?.frame ?? .zero
+            panel.setFrameOrigin(NSPoint(x: screen.midX - panel.frame.width / 2, y: screen.minY + 60))
             panel.orderFrontRegardless()
         } else {
             views.forEach { $0.commitText() }
