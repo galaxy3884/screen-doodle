@@ -135,6 +135,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var drawing = false
     var item: NSStatusItem!
     var panel: NSPanel!
+    var cleared: (strokes: [[Stroke]], history: [CanvasView])?
 
     func applicationDidFinishLaunching(_ n: Notification) {
         buildWindows()
@@ -255,12 +256,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func clear() {
-        views.forEach { $0.commitText(); $0.strokes.removeAll(); $0.needsDisplay = true }
+        views.forEach { $0.commitText() }
+        if !history.isEmpty { cleared = (views.map(\.strokes), history) }
+        views.forEach { $0.strokes.removeAll(); $0.needsDisplay = true }
         history.removeAll()
     }
 
     @objc func undo() {
-        guard let v = history.popLast() else { return }
+        guard let v = history.popLast() else {
+            // Nothing drawn since the last Clear: bring back what it erased.
+            guard let c = cleared else { return }
+            cleared = nil
+            for (v, s) in zip(views, c.strokes) { v.strokes = s; v.needsDisplay = true }
+            history = c.history.filter { views.contains($0) }
+            return
+        }
         _ = v.strokes.popLast()
         v.needsDisplay = true
     }
