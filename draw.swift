@@ -155,11 +155,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         registerHotKeys()
     }
 
-    // Rebuilds one overlay window per screen; strokes are dropped because their views are replaced.
+    // Keeps one overlay window per screen. Existing windows are resized, not replaced, so their strokes survive.
     func buildWindows() {
-        windows.forEach { $0.close() }
-        windows.removeAll(); views.removeAll(); history.removeAll()
-        for screen in NSScreen.screens {
+        let screens = NSScreen.screens
+        windows.dropFirst(screens.count).forEach { $0.close() }
+        let gone = views.dropFirst(screens.count)
+        history.removeAll { gone.contains($0) }
+        windows = Array(windows.prefix(screens.count)); views = Array(views.prefix(screens.count))
+        for (i, screen) in screens.enumerated() {
+            if i < windows.count { windows[i].setFrame(screen.frame, display: true); continue }
             let w = DrawWindow(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
             w.setFrame(screen.frame, display: false)
             w.isOpaque = false
