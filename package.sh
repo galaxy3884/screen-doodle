@@ -21,7 +21,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>ScreenDoodle</string>
 <key>CFBundleDisplayName</key><string>ScreenDoodle</string>
-<key>CFBundleIdentifier</key><string>local.oleg.malyuvalka</string>
+<key>CFBundleIdentifier</key><string>io.github.galaxy3884.screendoodle</string>
 <key>CFBundleExecutable</key><string>draw</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
