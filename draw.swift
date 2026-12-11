@@ -244,7 +244,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.title = drawing ? "✎●" : "✎"
         for w in windows { w.ignoresMouseEvents = !drawing }
         if drawing {
-            NSApp.activate(ignoringOtherApps: true)
             windows.first?.makeKeyAndOrderFront(nil)
             // Placed on every show: the screens may have changed since launch.
             let screen = NSScreen.main?.frame ?? .zero
